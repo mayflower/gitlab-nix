@@ -54,7 +54,7 @@
           devShells.default = pkgs.mkShellNoCC {
             inputsFrom = [ fmtEval.config.build.devShell ];
             packages = with pkgs; [
-              dasel  # TOML driver for .claude/skills/* (DESIGN §16)
+              dasel # TOML driver for .claude/skills/* (DESIGN §16)
               jq
             ];
           };
@@ -63,9 +63,12 @@
           checks = import ./${branch}/tests.nix { inherit pkgs; };
           _module.args.pkgs = import inputs.nixpkgs {
             inherit system;
-            overlays = [
-              top.config.flake.overlays.gitlab-nix
-            ];
+            overlays =
+              # line-local fixes to the pinned nixpkgs, not exported via overlays.default
+              lib.optional (builtins.pathExists ./${branch}/nixpkgs-overlay.nix) (
+                import ./${branch}/nixpkgs-overlay.nix
+              )
+              ++ [ top.config.flake.overlays.gitlab-nix ];
           };
           formatter = fmtEval.config.build.wrapper;
         };

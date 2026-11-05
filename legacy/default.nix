@@ -18,5 +18,8 @@ let
 in
 (import flake.inputs.nixpkgs {
   inherit system;
-  overlays = [ (import ./overlays.nix) ];
+  overlays = [
+    (import ./nixpkgs-overlay.nix)
+    (import ./overlays.nix)
+  ];
 })
