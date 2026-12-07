@@ -268,6 +268,10 @@ in
   config = lib.mkIf cfg.enable {
     assertions = [
       {
+        assertion = !(config.services.gitlab.registry.enable or false);
+        message = "services.gitlab-nix.registry and services.gitlab.registry cannot be enabled simultaneously.";
+      }
+      {
         assertion = cfg.databaseCreateLocally -> databaseActuallyCreateLocally;
         message = "'services.gitlab-nix.registry.databaseCreateLocally' has no effect when services.gitlab-nix.registry.database.host is customized. Please set 'services.gitlab-nix.registry.databaseCreateLocally' to 'false' and setup the database manually or remove your custom value for 'services.gitlab-nix.registry.database.host'";
       }
