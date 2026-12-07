@@ -11,8 +11,8 @@
   makeWrapper,
   net-tools,
   nixosTests,
-  nodejs_22,
-  ruby_3_3,
+  nodejs_24,
+  ruby_3_4,
   stdenv,
   tzdata,
 
@@ -27,7 +27,6 @@
   buildPackages,
 
   # gpgme
-  gpgme,
   pkg-config,
 
   # openssl
@@ -53,21 +52,14 @@ let
     hash = data.repo_hash;
   };
 
-  # omnibus security !534 (8d56df36): gpg engine double free, upstream gpgme 14499348 (>= 2.3.1).
-  gpgmePatched = gpgme.overrideAttrs (old: {
-    patches = (old.patches or [ ]) ++ [ ./gpgme-patches/fix-double-free-in-read-status.patch ];
-  });
-
   rubyEnv = bundlerEnv rec {
     name = "gitlab-env-${version}";
-    ruby = ruby_3_3;
+    ruby = ruby_3_4;
     gemdir = ./rubyEnv;
     gemset = import (gemdir + "/gemset.nix") src;
     gemConfig = defaultGemConfig // {
       gpgme = attrs: {
-        buildInputs = [ gpgmePatched ];
         nativeBuildInputs = [ pkg-config ];
-        buildFlags = [ "--use-system-libraries" ];
       };
       # the openssl needs the openssl include files
       openssl = attrs: {
@@ -297,7 +289,7 @@ let
     nativeBuildInputs = [
       rubyEnv.wrappedRuby
       rubyEnv.bundler
-      nodejs_22
+      nodejs_24
       git
       cacert
       yarnConfigHook

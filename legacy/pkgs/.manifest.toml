@@ -1,4 +1,4 @@
-source = "github:NixOS/nixpkgs?rev=50de5bf9227caa4307225b55b8ac3b32bc0f8db9"
+source = "github:NixOS/nixpkgs?rev=473c6a7e593cd5f1ebf3d91d2bb16f31e883e091"
 
 [[files]]
 path = "by-name/gi/gitaly/dont-clone-git-repo.patch"
@@ -14,7 +14,7 @@ sha256 = "10c77bc54857e052cacf8bdcc9433c031e343e2b4a3971b0b63fc25db622f291"
 
 [[files]]
 path = "by-name/gi/gitaly/package.nix"
-sha256 = "ab0499c2c972bb3e6892f7e757b7e20b56feac947e08f3f265d68b27c1cc9b98"
+sha256 = "9762e72676a3949e35100ef219701b64407b50d39027d4b5003d64292ce7ca07"
 
 [[files]]
 path = "by-name/gi/gitlab-container-registry/fix-broken-urlcache-tests.diff"
@@ -22,23 +22,23 @@ sha256 = "71965fcd83cd055169a3c4f4f556f453b7e8a4d7285c7359ea72f75cede07f12"
 
 [[files]]
 path = "by-name/gi/gitlab-container-registry/package.nix"
-sha256 = "192724b4a8f12edef9be103c56bd2adb7d8564dda9dedc67dbe4e356d7c71782"
+sha256 = "b505f4c5cecb454d4d9548ee32700777d0121beab608bc156c3a282d72f3155f"
 
 [[files]]
 path = "by-name/gi/gitlab/data.json"
-sha256 = "d7763843e7626b41311ad5bbadbfc7adc5f60324e36014775543b7c5199967bf"
+sha256 = "c30caa337ebfa5e2a317f5f4d66923965397b74874b9a077b00e7d5fa1015c85"
 
 [[files]]
 path = "by-name/gi/gitlab-elasticsearch-indexer/code-parser.nix"
-sha256 = "9467b3c4a3303f1e17bb1d16258e408c48b7774e31c886d3589557fbe79ae439"
+sha256 = "efbf39794e785f4bcd4d194acc787b17f5717a6f2c8b9e1ce9bfaf4e452e1041"
 
 [[files]]
 path = "by-name/gi/gitlab-elasticsearch-indexer/package.nix"
-sha256 = "670c8f308bca9f24590ca467048d1a0d262d607c2de72f60e484f53ff3b690f1"
+sha256 = "19f799a9414a0377539f29878442fb6bd249959c26111176e21fb65740a3a089"
 
 [[files]]
 path = "by-name/gi/gitlab/gitlab-workhorse/default.nix"
-sha256 = "6151c4a49b1c9c480dad71bd9fbe9d426e4fcb1a033c5cdd224883ca141f53cc"
+sha256 = "e85ddb9de3915d72cee9b90e2767ce4ba2f29499bc7a2d282e916863b96ae4a8"
 
 [[files]]
 path = "by-name/gi/gitlab-kas/package.nix"
@@ -46,11 +46,11 @@ sha256 = "f523898945dfd8d1c254aa2fe7c995ca8e75588fa2288597b4bc1d15a2b832db"
 
 [[files]]
 path = "by-name/gi/gitlab/package.nix"
-sha256 = "1ca351745bdb620e99ea880975dd5f239eab4a9877c5b3113d6a5f6aa10a4f3b"
+sha256 = "48bb4b0621ad70a4d9218ab10b71060fd2b928896c6b07a06bfcdfe821571259"
 
 [[files]]
 path = "by-name/gi/gitlab-pages/package.nix"
-sha256 = "ba627016723379f22067b0bbdc9697123254e0156a4eb4d40585cda5cb11f388"
+sha256 = "c9d1e899ced90791253da5a482682cc6d18ffad78f71f7e82a06b476ba50eb59"
 
 [[files]]
 path = "by-name/gi/gitlab/remove-hardcoded-locations.patch"
@@ -66,15 +66,15 @@ sha256 = "1438e7ae724db0cf70b310b9f712f923f9ea9804da486eb1c97ba7fbe4e3d8d4"
 
 [[files]]
 path = "by-name/gi/gitlab/rubyEnv/Gemfile"
-sha256 = "0103d95bba2da686582e0c3db0306aac743d67a3458af5790b50c83a030e9bdc"
+sha256 = "0246929bcb868203f5ad8110316b458257f3de79bb2f1fc4400493dadaa965bc"
 
 [[files]]
 path = "by-name/gi/gitlab/rubyEnv/Gemfile.lock"
-sha256 = "964fb11230a6e61222ed73d3f6365526b2d8a6a48bb27eee7d7679938267c452"
+sha256 = "1650772969dc118455c7240be30298d8dfaa8a3426594fe98d34a97704b97db4"
 
 [[files]]
 path = "by-name/gi/gitlab/rubyEnv/gemset.nix"
-sha256 = "80ab7aaa6165dd9563bc25cfd071371acb00f8c6944ae059759f3fdefde5cb77"
+sha256 = "4ead9109b9ecd6d966049800ec9792c41523f2f4d9857035d5bb063cbbb249e3"
 
 [[files]]
 path = "by-name/gi/gitlab-runner/fix-shell-path.patch"
