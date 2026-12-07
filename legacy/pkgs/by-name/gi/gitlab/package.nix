@@ -27,6 +27,7 @@
   buildPackages,
 
   # gpgme
+  gpgme,
   pkg-config,
 
   # openssl
@@ -59,7 +60,11 @@ let
     gemset = import (gemdir + "/gemset.nix") src;
     gemConfig = defaultGemConfig // {
       gpgme = attrs: {
+        # System gpgme >= 2.3.1 carries upstream 14499348 (omnibus security !534, gpg engine
+        # double free); the vendored gpgme 2.0.0 of the gem does not.
+        buildInputs = [ gpgme ];
         nativeBuildInputs = [ pkg-config ];
+        buildFlags = [ "--use-system-libraries" ];
       };
       # the openssl needs the openssl include files
       openssl = attrs: {
