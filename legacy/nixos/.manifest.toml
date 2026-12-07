@@ -1,119 +1,34 @@
-source = "github:NixOS/nixpkgs?rev=50de5bf9227caa4307225b55b8ac3b32bc0f8db9"
+source = "github:NixOS/nixpkgs?rev=473c6a7e593cd5f1ebf3d91d2bb16f31e883e091"
 
 [[files]]
 src = "nixos/modules/services/misc/gitlab/default.nix"
 dst = "modules/services/misc/gitlab-nix.nix"
-sha256 = "06ae84432f68bef618ed89a9c3e299af03e55972a9a87ab0e67cabf9dc303166"
+sha256 = "8540a54762e2e93c0fb9ca399da0f30b021a0d674e3776e5cf004d664bdd3f37"
+
+[[files]]
+src = "nixos/modules/services/misc/gitlab/container-registry.nix"
+dst = "modules/services/misc/gitlab-nix-container-registry.nix"
+sha256 = "33ba1c9a752478c5a147ae5a5104e9e4d105d5b415cc8f258368fca1d3f8a98d"
 
 [[files]]
 src = "nixos/modules/services/misc/gitlab/default.md"
 dst = "modules/services/misc/gitlab-nix.md"
-sha256 = "34f59c844326e9a06e979518a8c6a9ce1624343c4e4b1a838fe41706359a6306"
+sha256 = "579fd4bae4278f8128cf6341609a82edb3e374d5fb19839cf53361989e25e03e"
 
 [[files]]
 src = "nixos/modules/services/continuous-integration/gitlab-runner/runner.nix"
 dst = "modules/services/continuous-integration/gitlab-nix-runner.nix"
-sha256 = "637cb5ca2899947950f86502ef03ba4094094a67e505ed91bfe640021823d502"
+sha256 = "7de35c91af3485b8e35b5ddf0f4bb7759ee614aa0ccecb4f2be7f0436131294a"
 
 [[files]]
 src = "nixos/tests/gitlab/gitlab.nix"
 dst = "tests/gitlab/gitlab.nix"
-sha256 = "0094ca7b44d279eec2bee6e11d1be613f06f7cc992deaef6a50b61e760104b2b"
+sha256 = "d7e61c830636ae43060c1be298cc33106d4764af3a4b613fcf2990cccf7929bc"
 
 [[files]]
 src = "nixos/tests/gitlab/runner.nix"
 dst = "tests/gitlab/runner.nix"
-sha256 = "7126c4f1f4b16a4d101b1249b10ba3c1c2625fcd3c5b855ef10c18aed29c2792"
-
-[[files]]
-src = "nixos/tests/gitlab/runner/podman-runner/default.nix"
-dst = "tests/gitlab/runner/podman-runner/default.nix"
-sha256 = "2987bff5b36495a657083c5ddcafae744ada8b6c379d6d47e69082c9f74c42c6"
-
-[[files]]
-src = "nixos/tests/gitlab/runner/podman-runner/files/basicRoot/etc/group"
-dst = "tests/gitlab/runner/podman-runner/files/basicRoot/etc/group"
-sha256 = "47450a26f8da348cc9b87c979dd90534830b0167a93fdb7bb3fc3a14219091ae"
-
-[[files]]
-src = "nixos/tests/gitlab/runner/podman-runner/files/basicRoot/etc/nsswitch.conf"
-dst = "tests/gitlab/runner/podman-runner/files/basicRoot/etc/nsswitch.conf"
-sha256 = "d9674ee746e6d015e185afdd87944455f070816a0807134a79c347bf53f6f495"
-
-[[files]]
-src = "nixos/tests/gitlab/runner/podman-runner/files/basicRoot/etc/passwd"
-dst = "tests/gitlab/runner/podman-runner/files/basicRoot/etc/passwd"
-sha256 = "a5f98fbb29ac1c4fd9d7f1134a00cd774b57e5526e165978da8e1dc0737b5adb"
-
-[[files]]
-src = "nixos/tests/gitlab/runner/podman-runner/files/containers/etc/containers/containers.conf"
-dst = "tests/gitlab/runner/podman-runner/files/containers/etc/containers/containers.conf"
-sha256 = "8c5dd2feeb43032676b4f80cc069ccc6b26171f2f6b8709d6990c59726079340"
-
-[[files]]
-src = "nixos/tests/gitlab/runner/podman-runner/files/containers/etc/containers/mounts.conf"
-dst = "tests/gitlab/runner/podman-runner/files/containers/etc/containers/mounts.conf"
-sha256 = "3224cb671aa5bdae465a9a8b13f97415d4fb006b3a37d7575bcbfae4058abf8f"
-
-[[files]]
-src = "nixos/tests/gitlab/runner/podman-runner/files/containers/etc/containers/policy.json"
-dst = "tests/gitlab/runner/podman-runner/files/containers/etc/containers/policy.json"
-sha256 = "fd30ebf6d784d9dc63a1b5db575e6f500340aed232b0c968bebfac8c503ed24b"
-
-[[files]]
-src = "nixos/tests/gitlab/runner/podman-runner/files/containers/etc/containers/registries.conf"
-dst = "tests/gitlab/runner/podman-runner/files/containers/etc/containers/registries.conf"
-sha256 = "82302fc58009804cd24bc3fd38bdf04087f3dc6bb353f89aac13e24978389109"
-
-[[files]]
-src = "nixos/tests/gitlab/runner/podman-runner/files/containers/etc/containers/registries.conf.d/000-shortnames.conf"
-dst = "tests/gitlab/runner/podman-runner/files/containers/etc/containers/registries.conf.d/000-shortnames.conf"
-sha256 = "8c9141ec4ece08f0426755c6c0c87e5acedbc3177a2c5c1cd5e443d0dc6c7189"
-
-[[files]]
-src = "nixos/tests/gitlab/runner/podman-runner/files/containers/etc/containers/registries.d/default.yaml"
-dst = "tests/gitlab/runner/podman-runner/files/containers/etc/containers/registries.d/default.yaml"
-sha256 = "370f4cd92207c958346363b35df4f81bf5a84e4ef5b3f97a7990595ac0e04297"
-
-[[files]]
-src = "nixos/tests/gitlab/runner/podman-runner/files/containers/etc/containers/registries.d/registry.access.redhat.com.yaml"
-dst = "tests/gitlab/runner/podman-runner/files/containers/etc/containers/registries.d/registry.access.redhat.com.yaml"
-sha256 = "cb990bee660def6c78a02b5a23a6ec5de0402cd696df34700cadf5346fee51b8"
-
-[[files]]
-src = "nixos/tests/gitlab/runner/podman-runner/files/containers/etc/containers/registries.d/registry.redhat.io.yaml"
-dst = "tests/gitlab/runner/podman-runner/files/containers/etc/containers/registries.d/registry.redhat.io.yaml"
-sha256 = "4d129fc6a8b3cfed9a80088f85f64f5cc36a02631b7723ee353013598e777eb5"
-
-[[files]]
-src = "nixos/tests/gitlab/runner/podman-runner/files/containers/etc/containers/storage.conf"
-dst = "tests/gitlab/runner/podman-runner/files/containers/etc/containers/storage.conf"
-sha256 = "f5bf870ff71a2ad3e888dd4eea6c35f67796c09acffaa71b6a5166571c4a7290"
-
-[[files]]
-src = "nixos/tests/gitlab/runner/podman-runner/files/default.nix"
-dst = "tests/gitlab/runner/podman-runner/files/default.nix"
-sha256 = "2e1e848eda062b5fc300aa2e7532badf9333b45b089755eb0cfe576e074e265d"
-
-[[files]]
-src = "nixos/tests/gitlab/runner/podman-runner/files/fake-nixpkgs/default.nix"
-dst = "tests/gitlab/runner/podman-runner/files/fake-nixpkgs/default.nix"
-sha256 = "aa4d5989f9b2f44d38d1789037ab7f1b623b5e321bf5874bde2cb06a19efc703"
-
-[[files]]
-src = "nixos/tests/gitlab/runner/podman-runner/nix-image.nix"
-dst = "tests/gitlab/runner/podman-runner/nix-image.nix"
-sha256 = "8586bead047112f995a12f9f17873aef045bd0c31634ac70fbdb4a743ce1a973"
-
-[[files]]
-src = "nixos/tests/gitlab/runner/podman-runner/scripts/prebuild.nix"
-dst = "tests/gitlab/runner/podman-runner/scripts/prebuild.nix"
-sha256 = "0dde2b88409ce9f7822c95aef385d255b41acb5dba5b60d1934d5476bae4e971"
-
-[[files]]
-src = "nixos/tests/gitlab/runner/podman-runner/virtualization.nix"
-dst = "tests/gitlab/runner/podman-runner/virtualization.nix"
-sha256 = "eb6c61cd2a944dc1f80e4b4f5488c9714cb53e41e37b5cd657d53f85b3929b56"
+sha256 = "d58e96960637189a2fc311e035482426d9e52ffa1846d9292b8a79801ae0b74d"
 
 [[files]]
 src = "nixos/tests/gitlab/runner/shell-runner.nix"

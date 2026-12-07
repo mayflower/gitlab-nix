@@ -217,7 +217,7 @@ in
         gitlab.wait_for_unit("gitlab.target")
         gitlab.wait_for_file("${nodes.gitlab.services.gitlab-nix.statePath}/tmp/sockets/gitlab.socket")
         gitlab.wait_until_succeeds("curl -sSf http://gitlab/users/sign_in")
-        gitlab.wait_for_unit("docker-registry.service")
+        gitlab.wait_for_unit("gitlab-container-registry.service")
       '';
 
       # The actual test of GitLab. Only push data to GitLab if
@@ -472,7 +472,6 @@ in
     + test true
     + ''
       gitlab.systemctl("start gitlab-backup.service")
-      gitlab.wait_for_unit("gitlab-backup.service")
       gitlab.wait_for_file("${nodes.gitlab.services.gitlab-nix.statePath}/backup/dump_gitlab_backup.tar")
       gitlab.systemctl("stop postgresql gitlab-config.service gitlab.target")
       gitlab.succeed(
@@ -486,7 +485,7 @@ in
           "sudo -u gitlab -H gitlab-rake gitlab:backup:restore RAILS_ENV=production BACKUP=dump force=yes"
       )
       gitlab.systemctl("start gitlab.target")
-      gitlab.systemctl("start docker-registry")
+      gitlab.systemctl("start gitlab-container-registry")
     ''
     + waitForServices
     + ''

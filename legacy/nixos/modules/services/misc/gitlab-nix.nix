@@ -176,8 +176,8 @@ let
         host = cfg.registry.externalAddress;
         port = cfg.registry.externalPort;
         key = cfg.registry.keyFile;
-        api_url = "http://${config.services.dockerRegistry.listenAddress}:${toString config.services.dockerRegistry.port}/";
-        issuer = cfg.registry.issuer;
+        api_url = "http://${cfg.registry.externalAddress}:${toString cfg.registry.externalPort}/";
+        issuer = cfg.registry.settings.auth.token.issuer;
       };
       elasticsearch.indexer_path = "${pkgs.gitlab-elasticsearch-indexer}/bin/gitlab-elasticsearch-indexer";
       extra = { };
@@ -574,73 +574,6 @@ in
           This should be a string, not a nix path, since nix paths are
           copied into the world-readable nix store.
         '';
-      };
-
-      registry = {
-        enable = mkOption {
-          type = types.bool;
-          default = false;
-          description = "Enable GitLab container registry.";
-        };
-        package = mkOption {
-          type = types.package;
-          default =
-            if versionAtLeast config.system.stateVersion "23.11" then
-              pkgs.gitlab-container-registry
-            else
-              pkgs.distribution;
-          defaultText = literalExpression "pkgs.distribution";
-          description = ''
-            Container registry package to use.
-
-            External container registries such as `pkgs.distribution` are not supported
-            anymore since GitLab 16.0.0.
-          '';
-        };
-        host = mkOption {
-          type = types.str;
-          default = config.services.gitlab-nix.host;
-          defaultText = literalExpression "config.services.gitlab-nix.host";
-          description = "GitLab container registry host name.";
-        };
-        port = mkOption {
-          type = types.port;
-          default = 4567;
-          description = "GitLab container registry port.";
-        };
-        certFile = mkOption {
-          type = types.path;
-          description = "Path to GitLab container registry certificate.";
-        };
-        keyFile = mkOption {
-          type = types.path;
-          description = "Path to GitLab container registry certificate-key.";
-        };
-        defaultForProjects = mkOption {
-          type = types.bool;
-          default = cfg.registry.enable;
-          defaultText = literalExpression "config.${opt.registry.enable}";
-          description = "If GitLab container registry should be enabled by default for projects.";
-        };
-        issuer = mkOption {
-          type = types.str;
-          default = "gitlab-issuer";
-          description = "GitLab container registry issuer.";
-        };
-        serviceName = mkOption {
-          type = types.str;
-          default = "container_registry";
-          description = "GitLab container registry service name.";
-        };
-        externalAddress = mkOption {
-          type = types.str;
-          default = "";
-          description = "External address used to access registry from the internet";
-        };
-        externalPort = mkOption {
-          type = types.port;
-          description = "External port used to access registry from the internet";
-        };
       };
 
       smtp = {
@@ -1177,16 +1110,6 @@ in
     warnings = [
       (mkIf
         (
-          cfg.registry.enable
-          && versionAtLeast (getVersion cfg.packages.gitlab) "16.0.0"
-          && cfg.registry.package == pkgs.distribution
-        )
-        ''
-          Support for container registries other than gitlab-container-registry has ended since GitLab 16.0.0 and is scheduled for removal in a future release.
-          Please back up your data and migrate to the gitlab-container-registry package.''
-      )
-      (mkIf
-        (
           versionAtLeast (getVersion cfg.packages.gitlab) "16.2.0"
           && versionOlder (getVersion cfg.packages.gitlab) "16.5.0"
         )
@@ -1354,79 +1277,6 @@ in
           RemainAfterExit = true;
         };
       };
-
-    systemd.services.gitlab-registry-cert = optionalAttrs cfg.registry.enable {
-      path = with pkgs; [ openssl ];
-
-      script = ''
-        mkdir -p $(dirname ${cfg.registry.keyFile})
-        mkdir -p $(dirname ${cfg.registry.certFile})
-        openssl req -nodes -newkey rsa:4096 -keyout ${cfg.registry.keyFile} -out /tmp/registry-auth.csr -subj "/CN=${cfg.registry.issuer}"
-        openssl x509 -in /tmp/registry-auth.csr -out ${cfg.registry.certFile} -req -signkey ${cfg.registry.keyFile} -days 3650
-        chown ${cfg.user}:${cfg.group} $(dirname ${cfg.registry.keyFile})
-        chown ${cfg.user}:${cfg.group} $(dirname ${cfg.registry.certFile})
-        chown ${cfg.user}:${cfg.group} ${cfg.registry.keyFile}
-        chown ${cfg.user}:${cfg.group} ${cfg.registry.certFile}
-      '';
-
-      unitConfig = {
-        ConditionPathExists = "!${cfg.registry.certFile}";
-      };
-      serviceConfig = {
-        Type = "oneshot";
-        Slice = "system-gitlab.slice";
-      };
-    };
-
-    # Ensure Docker Registry launches after the certificate generation job
-    systemd.services.docker-registry =
-      let
-        registryCfg = config.services.dockerRegistry;
-        enableDatabase =
-          registryCfg.extraConfig.database.enabled == true
-          || registryCfg.extraConfig.database.enabled == "prefer";
-        enableDatabaseLocally = enableDatabase && registryCfg.extraConfig.database.host == "";
-      in
-      optionalAttrs (cfg.registry.enable) (
-        lib.mkMerge [
-          {
-            wants = [ "gitlab-registry-cert.service" ];
-            after = [ "gitlab-registry-cert.service" ];
-          }
-          (optionalAttrs enableDatabaseLocally {
-            after = [ "postgresql.target" ];
-            requires = [ "postgresql.target" ];
-          })
-          (optionalAttrs enableDatabase {
-            preStart = "${lib.getExe registryCfg.package} database migrate up --skip-post-deployment ${registryCfg.configFile}";
-            postStart = "${lib.getExe registryCfg.package} database migrate up ${registryCfg.configFile}";
-          })
-        ]
-      );
-
-    # Enable Docker Registry, if GitLab-Container Registry is enabled
-    services.dockerRegistry = optionalAttrs cfg.registry.enable {
-      enable = true;
-      enableDelete = true; # This must be true, otherwise GitLab won't manage it correctly
-      package = cfg.registry.package;
-      port = cfg.registry.port;
-      extraConfig = {
-        auth.token = {
-          realm = "http${optionalString (cfg.https == true) "s"}://${cfg.host}/jwt/auth";
-          service = cfg.registry.serviceName;
-          issuer = cfg.registry.issuer;
-          rootcertbundle = cfg.registry.certFile;
-        };
-        # This defaults to `true` since gitlab-contianer-registry 4.40 (primarily introduced with GitLab 19.0).
-        # We do not support the automatic database setup on NixOS 26.05 because of the difference of the system user
-        # GitLab Container Registry runs with.
-        # We also don't provide convinient database settings as the interfaces changes quite a lot with NixOS 26.11.
-        # However, we support enabling this option, set the correct systemd dependencies, but the user needs to to the
-        # DB setup themself.
-        # We cannot use lib.mkDefault here, because services.dockerRegistry.extraConfig is just an attrset
-        database.enabled = false;
-      };
-    };
 
     # Use postfix to send out mails.
     services.postfix.enable = mkDefault (cfg.smtp.enable && cfg.smtp.address == "localhost");
@@ -1956,6 +1806,7 @@ in
         Group = cfg.group;
         Slice = "system-gitlab.slice";
         ExecStart = "${gitlab-rake}/bin/gitlab-rake gitlab:backup:create";
+        Type = "oneshot";
       };
     };
 
