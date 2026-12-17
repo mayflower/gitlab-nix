@@ -53,6 +53,11 @@ nix build .#gitlab   # build a package of the active line
 nix flake check      # run the VM tests
 ```
 
+Upgrading a line always starts on an up-to-date `main` (`git pull --ff-only`),
+never on a line branch or tag; line branches only ever fast-forward to `main`.
+The upgrade workflow lives in `.claude/skills/release-pipeline` (design:
+`.claude/DESIGN.md`).
+
 [LINKS.md](LINKS.md) collects GitLab's release and upgrade-path references.
 
 ## License

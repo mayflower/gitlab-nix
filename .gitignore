@@ -1,4 +1,17 @@
 nixpkgs
 result
-.claude
 skills-lock.json
+# .claude is local except the minimum needed to run an upgrade iteration (DESIGN §17)
+.claude/*
+!.claude/DESIGN.md
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/release-pipeline/
+!.claude/skills/worklist/
+!.claude/skills/loop-lock/
+!.claude/skills/recovery/
+!.claude/skills/pin-nixpkgs/
+!.claude/skills/import-pkgs/
+!.claude/skills/update-pkgs/
+!.claude/skills/import-modules-tests/
+!.claude/skills/release/
