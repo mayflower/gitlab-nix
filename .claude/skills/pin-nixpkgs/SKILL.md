@@ -1,6 +1,6 @@
 ---
 name: pin-nixpkgs
-description: Resolve the nixpkgs revision that ships the gitlab recipe closest to the target version, update flake.lock via --override-input, cache the rev in the worklist, and microcommit. DESIGN §7 (4-stage heuristic) with the bootstrap-phase override from PLAN.md (current NixOS stable instead of nixos-unstable while backfilling). Resolves the canonical nixos/nixpkgs remote by URL and fetches the base branch before resolving.
+description: Resolve the nixpkgs revision that ships the gitlab recipe closest to the target version, update flake.lock via --override-input, cache the rev in the worklist, and microcommit. DESIGN §7 (4-stage heuristic) with the DESIGN §7 backfill override (current NixOS stable instead of nixos-unstable while backfilling). Resolves the canonical nixos/nixpkgs remote by URL and fetches the base branch before resolving.
 ---
 
 # pin-nixpkgs — Resolve and apply the per-iteration nixpkgs pin
@@ -12,7 +12,7 @@ DESIGN §7. Picks the rev that ships the closest available gitlab recipe for `X.
 - `LINIE` — active line (from `worklist pick-next`).
 - `VERSION` — `X.Y.Z` target (from `worklist pick-next`).
 - `INDEX` — worklist row index (so we can cache `nixpkgs-rev` back).
-- Bootstrap-mode flag: while backfilling, branch base is `nixos-25.11`; in steady state `nixos-unstable` (PLAN.md "Backfill-Override").
+- Bootstrap-mode flag: while backfilling, branch base is the newest `nixos-XX.YY` stable branch; in steady state `nixos-unstable` (DESIGN §7 Backfill-Override).
 
 ## Arguments (Invocation-Vertrag, DESIGN §15)
 
@@ -31,7 +31,7 @@ Run every bash snippet below inside `nix develop -c bash -c '…'` so `dasel`/`j
 ## Channel selection
 
 - Steady state → `BASE_BRANCH=nixos-unstable` (DESIGN §7).
-- Bootstrap (PLAN backfill window) → `BASE_BRANCH=nixos-26.05` (current NixOS stable; the release-pipeline derives this dynamically — see its `bootstrap_base_ref`).
+- Bootstrap (DESIGN §7 backfill window) → `BASE_BRANCH=nixos-XX.YY` (current NixOS stable; the release-pipeline derives this dynamically — see its `bootstrap_base_ref`).
 
 The base branch is resolved against a **freshly fetched remote-tracking ref** on the canonical nixos/nixpkgs remote (see "Prereq" below), never a bare local branch which may be stale or checked out elsewhere. We never query GitHub over the network for the log sweep — only a targeted `git fetch` of the one base branch up front.
 
@@ -160,7 +160,7 @@ git add flake.lock
 git commit -m "$LINIE: pin nixpkgs to $short for $VERSION"
 ```
 
-## Bootstrap-base override (PLAN.md)
+## Bootstrap-base override (DESIGN §7)
 
 While the worklist contains bootstrap-stop items (`type=versionsupdate` for legacy with versions in the backfill range), callers pass the current NixOS stable branch (e.g. `nixos-26.05`) as `<base-branch>`. The release-pipeline derives this **dynamically** (`bootstrap_base_ref` — highest `nixos-XX.YY` on the canonical remote), never hardcoded (TODO #2). Steady state uses `nixos-unstable`. Either way the skill passes a plain branch name and resolves the remote itself.
 

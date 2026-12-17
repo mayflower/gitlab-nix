@@ -79,7 +79,7 @@ Returns a **plain branch name** (pin-nixpkgs resolves the canonical remote itsel
 
 ```bash
 bootstrap_base_ref() {
-  # PLAN.md backfill-override: bootstrap-window uses the current NixOS stable release
+  # DESIGN §7 backfill-override: bootstrap-window uses the current NixOS stable release
   # branch instead of nixos-unstable. Proxy for "still bootstrapping": no `*+latest`
   # tag exists yet (steady state hasn't started for the latest line).
   if [ -n "$(git tag --list '*+latest')" ]; then

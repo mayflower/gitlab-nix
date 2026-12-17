@@ -89,6 +89,7 @@ Klassifikations-Regel (Implementierung im `generate-worklist`-Skill):
   2. **Major.Minor-Match (rückwärts)**: höchster Patch-Bump derselben Major.Minor mit Patch ≤ Z, d.h. `gitlab: ... -> X.Y.<≤Z>`, first-parent. Greift, weil nixos-unstable Patch-Bumps oft überspringt und direkt auf die nächste Minor bumpt (Beispiel: 18.2.x endet auf nixos-unstable bei 18.2.5; für 18.2.8 → 18.2.5-Commit als Recipe-Basis).
   3. **Major.Minor-Match (vorwärts)**: niedrigster Patch-Bump derselben Major.Minor mit Patch > Z. Greift, wenn nixpkgs eine ältere Patch-Version der Major.Minor übersprungen hat (Beispiel: nixpkgs springt von 18.1.x direkt auf 18.2.5; für Target 18.2.3 → 18.2.5-Commit als Recipe-Basis). Begründung: `update.py --rev v<X.Y.Z>-ee` rewrited Hashes/SHAs ohnehin, die Recipe-Struktur ist innerhalb einer Minor stabil.
   4. **Datums-Fallback**: aktuellster first-parent-Commit auf nixos-unstable innerhalb 7d-Toleranz nach GitLab-Release-Datum. Nur falls Stage 2 und 3 leer (Major.Minor war nie in nixpkgs).
+- **Backfill-Override**: Solange kein `*+latest`-Tag existiert (Bootstrap), ist die Basis statt nixos-unstable der neueste `nixos-XX.YY`-Stable-Branch, dynamisch per `ls-remote` ermittelt (`bootstrap_base_ref` in release-pipeline). Begründung: Backfill-Versionen liegen auf Release-Branches; auf nixos-unstable ist gitlab über deren Major.Minor längst hinweg. Heuristik Stage 1–4 bleibt gleich, nur die Branch-Basis wechselt.
 - **Single-Pin-Output**: ein Rev pro Iteration. Externe Deps (System-Libs, Sprach-Toolchains) kommen damit aus dem Recipe-zeitigen nixpkgs-Stand und sind potentiell älter als das Target-Release-Datum. **Drift wird durch Build-Loop + Agent-Patches (§9, §11) gefangen, nicht durch hybrides Pinning.** Falls Phase-1-Lessons zeigen, dass Drift zu oft bricht, kann später auf Hybrid-Pinning (Recipe-Pin + Deps-Pin) eskaliert werden — bis dahin YAGNI.
 - **Pin-Storage**: `flake.nix`-Input + `flake.lock` (via `nix flake lock --override-input nixpkgs github:NixOS/nixpkgs/<rev>`). Plus gecached in WORKLIST-Eintrag.
 - **Pin verfolgt nur `gitlab:`-Subject**, nicht `gitlab-runner`/`gitlab-container-registry` etc. Die werden vom gepatchten update.py auf passende Versionen gezogen (gitlab-runner aus gitlab-org/gitlab-runner, container-registry aus omnibus-gitlab).
@@ -321,7 +322,6 @@ Committed sind nur `DESIGN.md` und die Skills, die eine Iteration fährt (`relea
 ├── loop.pid                   # Lockfile
 ├── RECOVERY.md                # Bei catastrophic abort
 ├── DESIGN.md                  # Dieses Dokument
-├── PLAN.md                    # Implementierungs-Plan
 ├── cache/
 │   ├── all-releases.xml       # GitLab Atom-Feed (§4 Primärquelle), via curl on-demand
 │   └── endoflife-gitlab.md    # Aktueller Stand von endoflife.date/products/gitlab.md (§4 Fallback für <3-Versionen-Bundles), via curl on-demand
