@@ -1,4 +1,4 @@
-source = "github:NixOS/nixpkgs?rev=473c6a7e593cd5f1ebf3d91d2bb16f31e883e091"
+source = "github:NixOS/nixpkgs?rev=27e770053e4023fd595401dc532db2b2e71d462b"
 
 [[files]]
 path = "by-name/gi/gitaly/dont-clone-git-repo.patch"
@@ -14,7 +14,7 @@ sha256 = "10c77bc54857e052cacf8bdcc9433c031e343e2b4a3971b0b63fc25db622f291"
 
 [[files]]
 path = "by-name/gi/gitaly/package.nix"
-sha256 = "9762e72676a3949e35100ef219701b64407b50d39027d4b5003d64292ce7ca07"
+sha256 = "a2f0ecc8091775da8e4b39f1d0e43f4d5e031f82b1ada70f261b0672a834bf6b"
 
 [[files]]
 path = "by-name/gi/gitlab-container-registry/fix-broken-urlcache-tests.diff"
@@ -26,7 +26,7 @@ sha256 = "b505f4c5cecb454d4d9548ee32700777d0121beab608bc156c3a282d72f3155f"
 
 [[files]]
 path = "by-name/gi/gitlab/data.json"
-sha256 = "c30caa337ebfa5e2a317f5f4d66923965397b74874b9a077b00e7d5fa1015c85"
+sha256 = "5e4ad4e63c47378dff4b103531ce0773fb557a9af6e7d3574fd62836da409323"
 
 [[files]]
 path = "by-name/gi/gitlab-elasticsearch-indexer/code-parser.nix"
@@ -38,7 +38,7 @@ sha256 = "19f799a9414a0377539f29878442fb6bd249959c26111176e21fb65740a3a089"
 
 [[files]]
 path = "by-name/gi/gitlab/gitlab-workhorse/default.nix"
-sha256 = "e85ddb9de3915d72cee9b90e2767ce4ba2f29499bc7a2d282e916863b96ae4a8"
+sha256 = "da20ba83ff75c2c3064efe7703fc7c3fc02101bff0f2ff170df11165e0a9591f"
 
 [[files]]
 path = "by-name/gi/gitlab-kas/package.nix"
@@ -50,7 +50,7 @@ sha256 = "48bb4b0621ad70a4d9218ab10b71060fd2b928896c6b07a06bfcdfe821571259"
 
 [[files]]
 path = "by-name/gi/gitlab-pages/package.nix"
-sha256 = "c9d1e899ced90791253da5a482682cc6d18ffad78f71f7e82a06b476ba50eb59"
+sha256 = "bb658c77ada6460b59e5d2f1eb93aef3c369e53c053699982f6fcb3397350bd4"
 
 [[files]]
 path = "by-name/gi/gitlab/remove-hardcoded-locations.patch"
@@ -82,7 +82,7 @@ sha256 = "14fe9873a5b05391ee44e99803e66936024e7aba56eba16d530835b2d81a164c"
 
 [[files]]
 path = "by-name/gi/gitlab-runner/package.nix"
-sha256 = "3558041c767703e5a7222309262e50c5f13298bf911e7ed7d99c1e7840a143ba"
+sha256 = "af8eb42f2ee889d6d54db6869d2c3c1e969634a7d41724dfa36eb0a90299b7ee"
 
 [[files]]
 path = "by-name/gi/gitlab-runner/remove-bash-test.patch"
