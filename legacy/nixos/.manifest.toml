@@ -1,4 +1,4 @@
-source = "github:NixOS/nixpkgs?rev=473c6a7e593cd5f1ebf3d91d2bb16f31e883e091"
+source = "github:NixOS/nixpkgs?rev=27e770053e4023fd595401dc532db2b2e71d462b"
 
 [[files]]
 src = "nixos/modules/services/misc/gitlab/default.nix"
